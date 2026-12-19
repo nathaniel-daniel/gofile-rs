@@ -4,6 +4,7 @@ mod util;
 
 pub use self::config::Config;
 use anyhow::Context;
+use clap::CommandFactory;
 use clap::Parser;
 use etcetera::AppStrategy;
 use etcetera::AppStrategyArgs;
@@ -40,7 +41,7 @@ enum Subcommand {
     Config(self::commands::config::Options),
     Upload(self::commands::upload::Options),
     Info(self::commands::info::Options),
-    GenerateCompletions(self::commands::generate_completions::Options),
+    GenerateCompletions(nd_util::ClapGenerateCompletionOptions),
 }
 
 async fn async_main(options: Options) -> anyhow::Result<()> {
@@ -50,9 +51,7 @@ async fn async_main(options: Options) -> anyhow::Result<()> {
         Subcommand::Config(options) => self::commands::config::exec(client, options).await?,
         Subcommand::Upload(options) => self::commands::upload::exec(client, options).await?,
         Subcommand::Info(options) => self::commands::info::exec(client, options).await?,
-        Subcommand::GenerateCompletions(options) => {
-            self::commands::generate_completions::exec(options)?
-        }
+        Subcommand::GenerateCompletions(options) => options.exec(&mut Options::command())?,
     }
 
     Ok(())

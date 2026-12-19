@@ -1,10 +1,6 @@
-.PHONY: fmt-ci
-fmt-ci:
-	npx prettier .github --write
-
-.PHONY: fmt-readme
-fmt-readme:
-	npx prettier README.md --write
+.PHONY: fmt
+fmt:
+	pnpx oxfmt README.md deny.toml .github **/Cargo.toml
 
 .PHONY: build-release-windows
 build-release-windows:

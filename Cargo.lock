@@ -1106,7 +1106,7 @@ dependencies = [
 [[package]]
 name = "nd-util"
 version = "0.0.0"
-source = "git+https://github.com/nathaniel-daniel/nd-util-rs?branch=clap-generate-completions#3c72822b3358b4669fc6f71a784af9a87cea47bd"
+source = "git+https://github.com/nathaniel-daniel/nd-util-rs#d259803200209899e28803e8980f964141fa7295"
 dependencies = [
  "anyhow",
  "clap",

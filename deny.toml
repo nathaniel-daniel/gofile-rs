@@ -1,8 +1,8 @@
 [graph]
 targets = [
-    { triple = "x86_64-unknown-linux-gnu" },
-    { triple = "x86_64-pc-windows-msvc" },
-    { triple = "aarch64-unknown-linux-gnu" },
+  { triple = "x86_64-unknown-linux-gnu" },
+  { triple = "x86_64-pc-windows-msvc" },
+  { triple = "aarch64-unknown-linux-gnu" },
 ]
 
 [advisories]
@@ -11,14 +11,7 @@ ignore = []
 [licenses]
 confidence-threshold = 0.93
 private = { ignore = true }
-allow = [
-    "Apache-2.0",
-    "BSD-3-Clause",
-    "ISC",
-    "MIT",
-    "Unicode-3.0",
-    "Zlib",
-]
+allow = ["Apache-2.0", "BSD-3-Clause", "ISC", "MIT", "Unicode-3.0", "Zlib"]
 exceptions = []
 
 [[licenses.clarify]]
@@ -29,26 +22,24 @@ license-files = [{ path = "LICENSE", hash = 0xbd0eed23 }]
 [[licenses.clarify]]
 name = "webpki"
 expression = "ISC"
-license-files = [
-    { path = "LICENSE", hash = 0x001c7e6c },
-]
+license-files = [{ path = "LICENSE", hash = 0x001c7e6c }]
 
 [bans]
 multiple-versions = "warn"
 highlight = "all"
 skip = [
-    # This updates often and takes a while for the ecosystem to update.
-    { name = "windows-sys", version = "0" },
-    # { name = "windows-targets", version = "0" },
-    # { name = "windows_x86_64_msvc", version = "0" },
-    # { name = "windows_x86_64_gnu", version = "0" },
+  # This updates often and takes a while for the ecosystem to update.
+  { name = "windows-sys", version = "0" },
+  # { name = "windows-targets", version = "0" },
+  # { name = "windows_x86_64_msvc", version = "0" },
+  # { name = "windows_x86_64_gnu", version = "0" },
 ]
 deny = []
 
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
-allow-registry = [ "https://github.com/rust-lang/crates.io-index" ]
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
 allow-git = []
 
 [sources.allow-org]

@@ -33,6 +33,7 @@ skip = [
   # { name = "windows-targets", version = "0" },
   # { name = "windows_x86_64_msvc", version = "0" },
   # { name = "windows_x86_64_gnu", version = "0" },
+  { name = "windows-link", version = "0" },
 ]
 deny = []
 
@@ -43,4 +44,4 @@ allow-registry = ["https://github.com/rust-lang/crates.io-index"]
 allow-git = []
 
 [sources.allow-org]
-github = []
+github = ["nathaniel-daniel"]
